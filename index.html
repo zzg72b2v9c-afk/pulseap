@@ -2,103 +2,31 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#10131d">
-  <title>Пульс — Telegram Mini App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf6ff">
+  <title>ПУЛЬС — молодёжная церковь</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand"><div class="brand-mark">✦</div><div><b>ПУЛЬС</b><small>твоё пространство</small></div></div>
-      <button class="avatar mini-avatar" id="topAvatar" aria-label="Открыть профиль">U</button>
+      <div class="brand"><div class="brand-mark">✦</div><div><b>ПУЛЬС</b><small>МОЛОДЁЖЬ • ВЕРА • ОБЩЕНИЕ</small></div></div>
+      <button class="icon-btn" id="themeToggle" aria-label="Сменить тему">☾</button>
     </header>
 
-    <main>
-      <section class="page active" id="homePage">
-        <div class="greeting">
-          <div><p class="eyebrow">ТВОЙ ПРОСТРАНСТВО</p><h1>Привет, <span id="helloName">друг</span> 👋</h1><p class="muted">Хороший день, чтобы начать что-то новое.</p></div>
-          <div class="date-pill" id="todayDate"></div>
-        </div>
-        <div class="hero-card">
-          <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
-          <p class="eyebrow light">ТВОЙ ПУЛЬС СЕГОДНЯ</p>
-          <h2>Маленькие шаги.<br>Большие перемены.</h2>
-          <p>Выбирай цель, отмечай прогресс и двигайся в своём ритме.</p>
-          <button class="primary-btn" data-go="tasks">Мои задачи <span>↗</span></button>
-        </div>
-        <div class="section-heading"><div><p class="eyebrow">ОБЗОР</p><h2>Твоя активность</h2></div><span class="subtle">Эта неделя</span></div>
-        <div class="stats-grid">
-          <div class="stat-card"><span class="stat-icon violet">✦</span><strong id="doneCount">0</strong><small>выполнено задач</small></div>
-          <div class="stat-card"><span class="stat-icon mint">◷</span><strong>7</strong><small>дней в Пульсе</small></div>
-          <div class="stat-card"><span class="stat-icon orange">↗</span><strong id="likeCount">0</strong><small>реакций</small></div>
-        </div>
-        <div class="section-heading"><div><p class="eyebrow">ДЛЯ ТЕБЯ</p><h2>Идеи на сегодня</h2></div></div>
-        <div class="idea-list">
-          <article class="idea-card"><div class="idea-icon">☀️</div><div><b>Начни с малого</b><p>Выдели 10 минут на то, что давно откладывал.</p></div><span>›</span></article>
-          <article class="idea-card"><div class="idea-icon">💧</div><div><b>Перезагрузка</b><p>Сделай паузу, выпей воды и вдохни поглубже.</p></div><span>›</span></article>
-        </div>
-      </section>
+    <main id="view" class="view"></main>
 
-      <section class="page" id="tasksPage">
-        <div class="page-title"><p class="eyebrow">ТВОЙ ПРОГРЕСС</p><h1>Задачи</h1><p class="muted">Отмечай сделанное — каждый шаг важен.</p></div>
-        <div class="progress-card"><div class="progress-top"><b>Прогресс на сегодня</b><strong id="progressLabel">0%</strong></div><div class="progress-track"><div id="progressBar"></div></div><small id="progressHint">Начни с любой задачи</small></div>
-        <div class="section-heading"><h2>Мой список</h2><span class="subtle" id="taskTotal">3 задачи</span></div>
-        <div id="taskList" class="task-list"></div>
-        <div class="add-task"><input id="newTask" maxlength="70" placeholder="Добавить свою задачу…"><button id="addTaskBtn">＋</button></div>
-        <p class="footnote">Задачи хранятся на этом устройстве. Можно менять их в любой момент.</p>
-      </section>
-
-      <section class="page" id="discoverPage">
-        <div class="page-title"><p class="eyebrow">ВДОХНОВЕНИЕ</p><h1>Открывай</h1><p class="muted">Небольшие идеи, которые могут изменить день.</p></div>
-        <div class="discover-grid">
-          <article class="discover-card gradient-a"><span>🧠</span><small>РАЗВИТИЕ</small><h2>Узнай<br>что-то новое</h2><p>Один новый факт каждый день.</p></article>
-          <article class="discover-card gradient-b"><span>🎨</span><small>ТВОРЧЕСТВО</small><h2>Создай<br>своё</h2><p>Идеи любят действие.</p></article>
-          <article class="discover-card gradient-c"><span>🌿</span><small>БАЛАНС</small><h2>Замедлись<br>и выдохни</h2><p>Отдых — тоже прогресс.</p></article>
-          <article class="discover-card gradient-d"><span>🚀</span><small>ЦЕЛИ</small><h2>Двигайся<br>вперёд</h2><p>Планируй смело, делай постепенно.</p></article>
-        </div>
-        <div class="quote-card"><span>“</span><p>Не обязательно видеть всю лестницу. Достаточно сделать первый шаг.</p><small>— идея дня</small></div>
-      </section>
-
-      <section class="page" id="profilePage">
-        <div class="page-title"><p class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</p><h1>Мой профиль</h1></div>
-        <div class="profile-card">
-          <div class="profile-avatar" id="profileAvatar">U</div>
-          <h2 id="profileName">Пользователь</h2><p id="profileHandle" class="muted">@telegram_user</p>
-          <span class="member-pill">✦ Участник Пульса</span>
-        </div>
-        <div class="form-card">
-          <label for="nameInput">Имя</label><input id="nameInput" maxlength="32" placeholder="Как тебя называть?">
-          <label for="bioInput">О себе</label><textarea id="bioInput" maxlength="120" placeholder="Пара слов о себе…"></textarea>
-          <button class="primary-btn full" id="saveProfile">Сохранить изменения <span>✓</span></button>
-        </div>
-        <div class="section-heading"><h2>Моя статистика</h2></div>
-        <div class="profile-stat"><span>Выполнено задач</span><b id="profileDone">0</b></div>
-        <div class="profile-stat"><span>Получено реакций</span><b id="profileLikes">0</b></div>
-      </section>
-
-      <section class="page" id="settingsPage">
-        <div class="page-title"><p class="eyebrow">НАСТРОЙ ПОД СЕБЯ</p><h1>Настройки</h1><p class="muted">Пусть Пульс будет таким, как тебе нравится.</p></div>
-        <div class="settings-card">
-          <div class="setting-row"><div><b>Уведомления</b><small>Демо-переключатель интерфейса</small></div><label class="switch"><input type="checkbox" id="notifyToggle" checked><span></span></label></div>
-          <div class="setting-row"><div><b>Компактный режим</b><small>Более плотное отображение</small></div><label class="switch"><input type="checkbox" id="compactToggle"><span></span></label></div>
-          <div class="setting-row"><div><b>Тема приложения</b><small>Использовать тему Telegram, если доступна</small></div><span class="setting-value">Авто ✦</span></div>
-        </div>
-        <div class="about-card"><div class="brand-mark">✦</div><div><b>Пульс</b><p>Личное пространство для идей и маленьких побед.</p><small>Версия 1.0 · Бесплатный шаблон</small></div></div>
-        <button class="text-btn" id="resetData">Сбросить демо-данные</button>
-      </section>
-    </main>
-
-    <nav class="bottom-nav">
-      <button class="nav-item selected" data-page="home"><span>⌂</span><small>Главная</small></button>
-      <button class="nav-item" data-page="tasks"><span>✓</span><small>Задачи</small></button>
-      <button class="nav-item" data-page="discover"><span>✧</span><small>Открывай</small></button>
-      <button class="nav-item" data-page="profile"><span>◉</span><small>Профиль</small></button>
-      <button class="nav-item" data-page="settings"><span>⚙</span><small>Ещё</small></button>
+    <nav class="bottom-nav" aria-label="Навигация">
+      <button data-tab="home" class="nav-item active"><span>⌂</span><small>Главная</small></button>
+      <button data-tab="bible" class="nav-item"><span>▤</span><small>Чтение</small></button>
+      <button data-tab="events" class="nav-item"><span>✦</span><small>События</small></button>
+      <button data-tab="calendar" class="nav-item"><span>▦</span><small>Календарь</small></button>
+      <button data-tab="prayer" class="nav-item"><span>♡</span><small>Молитва</small></button>
+      <button data-tab="profile" class="nav-item"><span>☻</span><small>Профиль</small></button>
     </nav>
-    <div id="toast" class="toast"></div>
   </div>
+  <div id="modalRoot"></div>
   <script src="app.js"></script>
 </body>
 </html>
